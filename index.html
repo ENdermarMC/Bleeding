@@ -1,0 +1,264 @@
+<html lang="en">
+<head>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Rubik:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="bleeding.png">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+            color: #fff;
+            text-align: center;
+            background: linear-gradient(180deg, #1f0507 0%, #4a0e14 50%, #170305 100%);
+        }
+        a[href^="mailto:"] {
+            text-decoration: none !important;
+            color: Red !important;
+        }
+        #logo {
+            width: 10%;
+            height: auto;
+            border-radius: 20%;
+            margin-left: 10%;
+        }
+        #logo:hover {
+            transform: scale(1.2);
+            transition: transform 0.2s ease;
+            cursor: pointer;
+        }
+        .tituloYlogo {
+            display: flex;
+            align-items: center;
+            gap: 2%;
+            margin-top: 2%;
+            margin-left: 1%;
+            width: 98%;
+        }
+        .tituloYlogo h2 :hover{
+            transform: scale(1.5);
+            cursor: pointer;
+        }
+        .header {
+            background: rgba(60, 60, 60, 0.25);
+            padding: 1% 0;
+            box-shadow: 0 8px 24px rgba(80, 80, 80, 0.35);
+            backdrop-filter: blur(4px);
+            width: 100%;
+            position: relative;
+            z-index: 20;
+        }
+        .textoHeader {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+        .textoHeader :hover {
+            transform: scale(1.5);
+            
+        }
+        .textoHeader h3 {
+            color: gray;
+            margin: 0;
+            margin-top: 0;
+        }
+        .menuContainer {
+            margin-left: auto;
+            margin-right: 5%;
+            position: relative;
+            width: 8%;
+        }
+        .menuButton {
+            background: transparent;
+            border: none;
+            color: #f2d9d9;
+            padding: 8% 10%;
+            border-radius: 999px;
+            cursor: pointer;
+            font-size: 250%;
+            line-height: 1;
+            transition: transform 0.2s ease, color 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            aspect-ratio: 1 / 1;
+        }
+        .menuButton:hover {
+            color: #ffffff;
+            transform: translateY(-1px);
+        }
+        .menuButton.open {
+            color: #ffffff;
+        }
+        .menuDropdown {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: 110%;
+            background: linear-gradient(180deg, #1f0507 0%, #4a0e14 50%, #170305 100%);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            min-width: 150px;
+            overflow: hidden;
+            z-index: 30;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+        }
+        .menuDropdown a {
+            display: block;
+            padding: 10px 12px;
+            color: #f2d9d9;
+            text-decoration: none;
+            font-size: 0.95rem;
+        }
+        .menuDropdown a:hover {
+            background: rgba(120, 30, 40, 0.25);
+        }
+        .menuDropdown.show {
+            display: block;
+        }
+        .bloqueSection {
+            margin-top: 5%;
+            padding: 2%;
+            box-shadow: 0 8px 24px rgba(80, 80, 80, 0.35);
+            background: rgba(60, 60, 60, 0.25);
+            backdrop-filter: blur(4px);
+            border-radius: 12px;
+            margin-left: 2%;
+            margin-right: 2%;
+            position: relative;
+            z-index: 1;
+            text-decoration: none;
+        }
+        .TextoInicio,
+        .TextoContacto,
+        .TextoSobreNosotros {
+            text-align: left;
+            margin-left: 4%;
+            text-decoration: none;
+        }
+        .contentMusica {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.8rem;
+            text-align: center;
+            text-decoration: none;
+        }
+        .reproductorMusica {
+            width: 100%;
+            color: transparent;
+            max-width: 480px;
+            padding: 1rem;
+            border-radius: 14px;
+            background: rgba(20, 10, 12, 0.75);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .reproductorMusica audio {
+            width: 100%;
+            outline: none;
+            background-color: transparent;
+            color: transparent;
+        }
+    </style>
+    <title>Bleeding</title>
+</head>
+<body>
+    <header class="header">
+        <div class="tituloYlogo">
+            <img id="logo" src="bleeding.png" alt="Logo" class="logo">
+            <div class="textoHeader">
+                <h2>Bleeding</h2>
+                <h3>Desde 2024</h3>
+            </div>
+            <div class="menuContainer">
+                <button class="menuButton" onclick="toggleMenu()" aria-label="Abrir menú">☰</button>
+                <div id="menuDropdown" class="menuDropdown">
+                    <a href="#inicio">Inicio</a>
+                    <a href="#sobreNosotros">Sobre nosotros</a>
+                    <a href="#musica">Música</a>
+                    <a href="#contacto">Contacto</a>
+                </div>
+            </div>
+        </div>
+    </header>
+     
+    <div class="bloqueSection" id="inicio" >
+        <h1>Inicio</h1>
+        <div class="TextoInicio">
+            <p>Lo primero de todo bienvenido/a a nuestra página oficial de la banda Bleeding.</p>
+            <p>En esta página podrás encontrar información sobre la banda, sus miembros, su música y mucho más.</p>
+        </div>
+    </div>
+
+    <div class="bloqueSection" id="sobreNosotros">
+        <h1>Sobre nosotros</h1>
+        <div class="TextoSobreNosotros">
+            <p>Bleeding es una banda de rock formada en 2024 en Ciudad Real originalmente bajo el nombre de The Devil's Rock.</p>
+            <p>Sus integrantes somos:</p>
+            <li>Guitarrista principal: Marcos Durán.</li>
+            <li>Guitarrista de acompañamiento / teclista: Moisés Borja.</li>
+            <li>Baterista: Darío Pelaez.</li>
+            <p>Actualmente estamos trabajando en nuestro primer disco y en la busqueda de un vocalista y un bajista.</p>
+            <p>Nuestros gustos musicales e inspiraciones dentro de la banda son variados:</p>
+            <li>Marcos Durán: Extremoduro, Yngwie Malmsteem, Fito y Fitipaldis y Metallica.</li>            </li>
+            <li>Moisés Borja: (ejemplo).</li>
+            <li>Darío Pelaez: (ejemplo).</li>
+
+        </div>
+    </div>
+    <div class="bloqueSection" id="musica">
+        <h1>Música</h1>
+        <div class="contentMusica">
+            <p>Escucha algunos de nuestros sonidos y avances musicales:</p>
+            <div class="reproductorMusica">
+                <audio controls style="width: 100%;">
+                    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+                    Tu navegador no soporta audio HTML5.
+                </audio>
+            </div>
+        </div>
+    </div>
+
+    <div class="bloqueSection" id="contacto">
+        <h1>Contacto</h1>
+        <div class="TextoContacto">
+            <p>Si deseas ponerte en contacto con nosotros, puedes hacerlo a través de nuestras redes sociales o enviándonos un correo electrónico a:
+            <a href="mailto:marcosdursan@gmail.com">marcosdursan@gmail.com</a>
+        </div>
+    </div>
+
+    <div class="bloqueSection">
+        <div class="TextoContacto">
+            <p>© 2024 Bleeding. Todos los derechos reservados.</p>
+        </div>
+
+
+
+    <script>
+        function toggleMenu() {
+            const menu = document.getElementById('menuDropdown');
+            const button = document.querySelector('.menuButton');
+            menu.classList.toggle('show');
+            button.classList.toggle('open');
+            button.textContent = button.classList.contains('open') ? '✕' : '☰';
+        }
+
+        document.addEventListener('click', function(event) {
+            const menuContainer = document.querySelector('.menuContainer');
+            if (!menuContainer.contains(event.target)) {
+                const menu = document.getElementById('menuDropdown');
+                const button = document.querySelector('.menuButton');
+                menu.classList.remove('show');
+                button.classList.remove('open');
+                button.textContent = '☰';
+            }
+        });
+    </script>
+</body>
+</html>
